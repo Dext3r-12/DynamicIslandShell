@@ -18,6 +18,6 @@ Rectangle {
 		anchors.centerIn: parent
 		fillMode: Image.PreserveAspectFit
 		width: 200
-		playing: Player.isPlaying
+		playing: PlayerService.playing
 	}
 }

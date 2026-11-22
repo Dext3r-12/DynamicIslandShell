@@ -1,37 +1,31 @@
 import Quickshell
 import Quickshell.Io
 import QtQuick
+import Quickshell.Services.Mpris
+
 pragma Singleton
 
 Singleton {
 	id: root
-	property bool playToggle: false
-	property bool isPlaying: false
-	Process {
-		id: playerStatus
-		command: ["playerctl", "status", "-F"]
-		stdout: SplitParser {
-			onRead: data => {
-				root.isPlaying = data === "Playing" ? true : false
-				}
-			}
-		running: true
-	}
-	Process {
-		id: toggleCommand
-		command: ["sh", "-c", "playerctl play-pause"]
-		running: playToggle
-	}
+	property MprisPlayer player: Mpris.players.values[0] ?? null;
+	property bool playing: player && player.playbackState === MprisPlaybackState.Playing ? true : false
+	property bool paused: player && player.playbackState === MprisPlaybackState.Paused ? true : false
+	property bool stopped: !playing && !paused
 	IpcHandler {
 		target: "Player"
 		function play() {
-			root.playToggle = true
+			player.play()
 		}
 		function stop() {
-			root.playToggle = false
+			player.pause()
 		}
 		function toggle() {
-			root.playToggle = !root.playToggle
+			if(player !== null) {
+				player.togglePlaying()
+			} else { return 0 }
+		}
+		function status() {
+			print("playing: ", playing, "paused: ", paused)
 		}
 		
 	}

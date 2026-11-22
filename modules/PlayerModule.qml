@@ -2,16 +2,17 @@ import Quickshell
 import QtQuick.Layouts
 import Quickshell.Io
 import QtQuick
+import Quickshell.Services.Mpris
 
 import "../services"
 
 Item {
 	id: playerWidget
 	Repeater {
-		model: 8
+		model: 4
 		Rectangle {
 			id: playerPetals
-			color: Player.isPlaying ? Colors.primary : Colors.fg
+			color: PlayerService.playing ? Colors.primary : Colors.fg
 			Behavior on color { ColorAnimation { duration: 150 }}
 			Behavior on height { NumberAnimation { duration: 20 }}
 			anchors.centerIn: playerButton
@@ -25,14 +26,14 @@ Item {
 				from: rotation
 				to: rotation + 360
 				duration: 20000
-				running: Player.isPlaying			
+				running: PlayerService.playing
 			}
 		}
 	}
 	anchors.fill: parent
 	Rectangle {
 		id: playerButton
-		color: Player.isPlaying ? Colors.primary : Colors.fg
+		color: PlayerService.playing ? Colors.primary : Colors.fg
 		Behavior on color { ColorAnimation { duration: 150 }}
 		anchors {
 			right: parent.right
@@ -45,17 +46,17 @@ Item {
 		TapHandler { 
 			enabled: island.mode === "hovered"
 			onTapped: {
-				Player.playToggle = false
-				Player.playToggle = true
+				PlayerService.stopped ? null : PlayerService.player.togglePlaying()
+				
 			}
 		}
 
 		Text {
 			anchors.centerIn: parent
-			text: Player.isPlaying ? "" : ( !Player.isPlaying ? "" : "󰎇")
-			color: Player.isPlaying ? Colors.bg : Colors.white
+			text: PlayerService.playing ? "" : ( PlayerService.paused ? "" : "󰎇")
+			color: PlayerService.playing ? Colors.bg : Colors.white
 			Behavior on color { ColorAnimation { duration: 150 }}
-			font.pixelSize: Player.isPlaying ? 30 : ( Player.isPlaying ? 27 : 28)
+			font.pixelSize:  PlayerService.playing ? 30 : ( PlayerService.paused ? 27 : 28)
 		}
 	}
 }

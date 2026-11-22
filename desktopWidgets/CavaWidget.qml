@@ -1,6 +1,5 @@
 import Quickshell
 import QtQuick
-import QtQuick.Layouts
 
 import "../services"
 
@@ -14,10 +13,10 @@ Rectangle {
 	anchors.left: parent.left
 	anchors.bottomMargin: 100
 	anchors.leftMargin: 55
-	RowLayout {
+	Row {
 		anchors.centerIn: parent
+		spacing: 5
 		Repeater {
-			Layout.alignment: Qt.AlignVCenter
 			model: 6
 			Rectangle {
 				anchors.verticalCenter: parent.verticalCenter

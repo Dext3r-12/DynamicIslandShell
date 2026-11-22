@@ -5,4 +5,5 @@ singleton System 1.0 System.qml
 singleton Configuration 1.0 Configuration.qml
 singleton Colors 1.0 Colors.qml
 singleton Niri 1.0 NiriService.qml
-singleton Player 1.0 PlayerService.qml
+singleton PlayerService 1.0 PlayerService.qml
+singleton Time 1.0 Clock.qml

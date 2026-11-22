@@ -21,7 +21,7 @@ Rectangle {
 	Text {
 		anchors.horizontalCenter: parent.horizontalCenter
 		anchors.top: parent.top
-		text: Qt.formatDateTime(new Date(), "hh:mm")
+		text: Qt.formatDateTime(Time.currentTime, "hh:mm")
 		color: Colors.white
 		font.pixelSize: 62
 		RowLayout {

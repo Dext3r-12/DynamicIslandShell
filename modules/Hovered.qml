@@ -112,13 +112,6 @@ Item {
 			}
 		}
 	}
-/*
-	Binding {
-		target: CavaService
-		property: "isCavaSixBarsRunning"
-		value: island.mode === "hovered"
-	}*/
-
 
 	// Other
 	Volume {}

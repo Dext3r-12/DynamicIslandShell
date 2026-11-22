@@ -71,6 +71,7 @@ PanelWindow {
 					case "battery":        return 300; break;
 					case "themeSelect":    return 170; break;
 					case "player":         return 170; break;
+					case "record":         return 170; break;
 					case "search": 
 						if (searchRoot.allApps.length === 1) { return 33 }
 						else { return (33 * searchRoot.allApps.length) + 5} 
@@ -89,6 +90,7 @@ PanelWindow {
 					case "battery":        return 360; break;
 					case "themeSelect":    return 430; break;
 					case "player":         return 430; break;
+					case "record":         return 430; break;
 					case "search":         return 300; break;
 
 					default:               return 250;
@@ -102,50 +104,46 @@ PanelWindow {
 			radius: 15
 
 			color: Colors.bg
-			Clock {
-				id: clocks
-				color: Colors.white
-				anchors.top: parent.top
-				anchors.topMargin: island.mode === "hovered" ? 0 : 7 
-				anchors.horizontalCenter: parent.horizontalCenter
-				font.pixelSize: island.mode === "hovered" ? 40 : 14
-				font.family: "Jetbrains Mono"
-				opacity: { if (island.mode === "idle") { return 1 } 
-					else if (island.mode === "hovered") { return 1 } 
-					else { return 0 } }
-				Behavior on opacity { NumberAnimation { duration: 100} }
-				Behavior on font.pixelSize { NumberAnimation {duration: 450; easing.type: Easing.OutBack } }
-				Behavior on anchors.topMargin { NumberAnimation {duration: 80} }
+
+			Clock {}
+			Loader {
+				anchors.fill: parent
+				active: island.mode === "stressMenu"
+				source: "modules/StressMenu/Stress.qml"
+				width: item ? item.implicitWidth : 0
+				height: item ? item.implicitHeight : 0
+				Behavior on opacity { NumberAnimation { duration: 250 }}
+				opacity: island.mode === "stressMenu" ? 1 : 0
 			}
 
 			Loader {
-			anchors.fill: parent
-			active: island.mode === "stressMenu"
-			source: "modules/StressMenu/Stress.qml"
-			width: item ? item.implicitWidth : 0
-			height: item ? item.implicitHeight : 0
-			Behavior on opacity { NumberAnimation { duration: 250 }}
-			opacity: island.mode === "stressMenu" ? 1 : 0
+				anchors.fill: parent
+				active: island.mode === "record"
+				source: "modules/Recorder.qml"
+				width: item ? item.implicitWidth : 0
+				height: item ? item.implicitHeight : 0
+				Behavior on opacity { NumberAnimation { duration: 250 }}
+				opacity: island.mode === "record" ? 1 : 0
 			}
 
 			Loader {
-			anchors.fill: parent
-			active: island.mode === "battery"
-			source: "modules/Battery.qml"
-			width: item ? item.implicitWidth : 0
-			height: item ? item.implicitHeight : 0
-			Behavior on opacity { NumberAnimation { duration: 250 }}
-			opacity: island.mode === "battery" ? 1 : 0
+				anchors.fill: parent
+				active: island.mode === "battery"
+				source: "modules/Battery.qml"
+				width: item ? item.implicitWidth : 0
+				height: item ? item.implicitHeight : 0
+				Behavior on opacity { NumberAnimation { duration: 250 }}
+				opacity: island.mode === "battery" ? 1 : 0
 			}
 
 			Loader {
-			anchors.fill: parent
-			active: island.mode === "themeSelect"
-			source: "modules/ThemeSelect.qml"
-			width: item ? item.implicitWidth : 0
-			height: item ? item.implicitHeight : 0
-			Behavior on opacity { NumberAnimation { duration: 250 }}
-			opacity: island.mode === "themeSelect" ? 1 : 0
+				anchors.fill: parent
+				active: island.mode === "themeSelect"
+				source: "modules/ThemeSelect.qml"
+				width: item ? item.implicitWidth : 0
+				height: item ? item.implicitHeight : 0
+				Behavior on opacity { NumberAnimation { duration: 250 }}
+				opacity: island.mode === "themeSelect" ? 1 : 0
 			}
 			Loader {
 				id: settingsMenuLoader
@@ -157,13 +155,13 @@ PanelWindow {
 			}
 
 			Loader {
-			anchors.fill: parent
-			active: island.mode === "controlPanel"
-			source: "modules/ControlPanel.qml"
-			width: item ? item.implicitWidth : 0
-			height: item ? item.implicitHeight : 0
-			Behavior on opacity { NumberAnimation { duration: 250 }}
-			opacity: island.mode === "controlPanel" ? 1 : 0
+				anchors.fill: parent
+				active: island.mode === "controlPanel"
+				source: "modules/ControlPanel.qml"
+				width: item ? item.implicitWidth : 0
+				height: item ? item.implicitHeight : 0
+				Behavior on opacity { NumberAnimation { duration: 250 }}
+				opacity: island.mode === "controlPanel" ? 1 : 0
 			}
 
 			Hovered {}

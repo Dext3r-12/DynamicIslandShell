@@ -78,7 +78,20 @@ Singleton {
 		else { return "purple"}
 	} 
 
+	Process {
+		id: applyTheme
+		command: ["sh", "-c", "~/.config/fish/set-theme.fish " + activeTheme]
+		running: false
+	}
+
 	property string activeTheme: "catppuccin" // @
+
+	function switchTheme(theme) {
+		activeTheme = theme
+
+		applyTheme.running = false
+		applyTheme.running = true
+	}
 
 	property var wallpaperColors: [
 	"#28242a", // Base
@@ -159,14 +172,14 @@ Singleton {
 	"#98971a"
 ]
 
+
 	Process {
-		running: true
-		command: ["sh", "-c", "cat ~/.cache/wal/colors"]
+		running: false
+		command: ["sh", "-c", "cat ~/.config/quickshell/current_theme"]
 		stdout: StdioCollector { 
-			id: colorSource 
 			onStreamFinished: {
-				var lines = colorSource.text.trim().split('\n')
-				wallpaperColors = lines
+				Colors.activeTheme = data.trim
+				console.log(Colors.activeTheme)
 			}
 		}
 	}

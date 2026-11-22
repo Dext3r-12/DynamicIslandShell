@@ -26,12 +26,12 @@ Item {
 					enabled: island.mode === "themeSelect"
 					onTapped: {
 						switch (index) {
-							case 0: Colors.activeTheme = "catppuccin"; break;
-							case 1: Colors.activeTheme = "gruvbox"; break;
-							case 2: Colors.activeTheme = "cherryblossom"; break;
-							case 3: Colors.activeTheme = "cherryblossom"; break;
-							case 4: Colors.activeTheme = "rosepine"; break;
-							case 5: Colors.activeTheme = "wallpaper"; break;
+							case 0: Colors.switchTheme("catppuccin"); break;
+							case 1: Colors.switchTheme("gruvbox"); break;
+							case 2: Colors.switchTheme("cherryblossom"); break;
+							case 3: Colors.switchTheme("cherryblossom"); break;
+							case 4: Colors.switchTheme("rosepine"); break;
+							case 5: Colors.switchTheme("wallpaper"); break;
 						}
 					}
 				}

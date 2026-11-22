@@ -88,66 +88,57 @@ Item {
 		}
 	}
 	    property bool isExpanded: false
-	    property bool isMuted: false
+	    property bool isMuted: sink?.audio.muted ?? 0
 
-	    property string volumeText: "0"
+		readonly property PwNode sink: Pipewire.defaultAudioSink
+	    property string volumeText: Math.round((sink?.audio.volume ?? 0) * 100)
+
+		PwObjectTracker {
+			objects: [sink]
+		}
 
 	    Text {
-		id: volValue
-		color: Colors.white
-		font.pixelSize: 22
-		font.family: "Jetbrains Mono"
-		anchors {
-		    centerIn: volBG
-		}
-		text: volumeText
-		opacity: volHover.hovered ? 1 : 0
-		Behavior on opacity { NumberAnimation { duration: 150}}
-	    }
-	    Text {
-		color: Colors.white
-		font.pixelSize: 23
-		font.family: Fonts.iconFont.name
-		anchors {
-		    centerIn: volBG
-		}
-		text: ""
-		opacity: volHover.hovered ? 0 : 1
-		Behavior on opacity { NumberAnimation { duration: 150}}
-	    }
-	    Process {
-		id: volReader
-		command: ["wpctl", "get-volume", "@DEFAULT_AUDIO_SINK@"]
-		stdout: SplitParser {
-		    onRead: data => {
-			let trimmed = data.trim();
-			if (!trimmed) return;
-
-			if (trimmed.includes("[MUTED]")) {
-			    isMuted = true
-			} else {
-			    isMuted = false
-			    let match = trimmed.match(/Volume:\s+([0-9.]+)/);
-			    if (match) {
-				volumeText = String(Math.round(parseFloat(match[1]) * 100));
-			    }
+			id: volValue
+			color: Colors.white
+			font.pixelSize: 22
+			font.family: "Jetbrains Mono"
+			anchors {
+				centerIn: volBG
 			}
+			text: volumeText
+			opacity: volHover.hovered ? 1 : 0
+			Behavior on opacity { NumberAnimation { duration: 150}}
+	    }
+	    Text {
+			color: Colors.white
+			font.pixelSize: 23
+			font.family: Fonts.iconFont.name
+			anchors {
+				centerIn: volBG
+			}
+			text: ""
+			opacity: volHover.hovered ? 0 : 1
+			Behavior on opacity { NumberAnimation { duration: 150}}
+	    }
+			Process {
+			id: volReader
+			command: ["wpctl", "get-volume", "@DEFAULT_AUDIO_SINK@"]
+			stdout: SplitParser {
+				onRead: data => {
+				let trimmed = data.trim();
+				if (!trimmed) return;
+
+				if (trimmed.includes("[MUTED]")) {
+					isMuted = true
+				} else {
+					isMuted = false
+					let match = trimmed.match(/Volume:\s+([0-9.]+)/);
+					if (match) {
+					volumeText = String(Math.round(parseFloat(match[1]) * 100));
+					}
+				}
 		    }
 		}
-	    }
-
-
-	    Timer {
-		interval: 50
-		repeat: true
-
-		running: island.mode === "hovered"
-
-		onTriggered: {
-		    volReader.running = false;
-		    volReader.running = true;
-		}
-	}
-
+    }
 }
 

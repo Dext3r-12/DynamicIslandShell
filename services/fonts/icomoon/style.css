@@ -1,10 +1,10 @@
 @font-face {
   font-family: 'icomoon';
-  src:  url('fonts/icomoon.eot?n4wy04');
-  src:  url('fonts/icomoon.eot?n4wy04#iefix') format('embedded-opentype'),
-    url('fonts/icomoon.ttf?n4wy04') format('truetype'),
-    url('fonts/icomoon.woff?n4wy04') format('woff'),
-    url('fonts/icomoon.svg?n4wy04#icomoon') format('svg');
+  src:  url('fonts/icomoon.eot?jkhibk');
+  src:  url('fonts/icomoon.eot?jkhibk#iefix') format('embedded-opentype'),
+    url('fonts/icomoon.ttf?jkhibk') format('truetype'),
+    url('fonts/icomoon.woff?jkhibk') format('woff'),
+    url('fonts/icomoon.svg?jkhibk#icomoon') format('svg');
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -25,6 +25,12 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+.icon-microphone:before {
+  content: "\e915";
+}
+.icon-button:before {
+  content: "\e916";
+}
 .icon-dots:before {
   content: "\e900";
   color: #e3e3e3;
