@@ -32,3 +32,4 @@ fish/fish_variables
 *.tmp
 
 !install.sh
+!README.md
