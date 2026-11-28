@@ -1,0 +1,66 @@
+# Default kew Theme
+#
+# ANSI 16-Color Palette Theme (configured for Kitty Catppuccin Mocha)
+#
+#   ANSI Colors:
+#   0: Black          1: Red            2: Green (Accent 2)   3: Yellow
+#   4: Blue           5: Magenta (Accent 1) 6: Cyan           7: White
+#   8: Bright Black   9: Bright Red     10: Bright Green     11: Bright Yellow
+#   12: Bright Blue   13: Bright Magenta 14: Bright Cyan     15: Bright White
+#   -1: Default terminal foreground
+
+name=Default 16-color
+
+# Core Colors
+accent=5        # Magenta (ярко-розовый)
+text=-1         # Default terminal foreground
+textDim=8       # Bright Black / Gray (акцентный темный)
+textMuted=7     # White (светлый текст)
+
+# General Colors
+logo=5          # Magenta
+header=5        # Magenta
+footer=8        # Bright Black / Gray
+help=-1         # Default foreground
+link=2          # Green (салатовый)
+nowplaying=5    # Magenta
+playbackstatus=8
+
+# Playlist View
+playlist.rownum=8   # Bright Black / Gray
+playlist.title=-1    # Default foreground
+playlist.playing=5  # Magenta
+
+# Track View
+trackview.title=-1      # Default foreground
+trackview.artist=2      # Green
+trackview.album=8       # Bright Black / Gray
+trackview.year=8        # Bright Black / Gray
+trackview.time=8        # Bright Black / Gray
+trackview.visualizer=2  # Green
+trackview.lyrics=-1     # Default foreground
+
+# Library View
+library.artist=5    # Magenta
+library.album=2     # Green
+library.track=-1    # Default foreground
+library.enqueued=2  # Green
+library.playing=5   # Magenta
+
+# Search
+search.label=5      # Magenta
+search.query=-1     # Default foreground
+search.result=-1    # Default foreground
+search.enqueued=2   # Green
+search.playing=5    # Magenta
+
+# Progress
+progress.filled=5   # Magenta
+progress.empty=8    # Bright Black
+progress.elapsed=8  # Bright Black
+
+# Status
+status.info=-1      # Default foreground
+status.warning=3    # Yellow
+status.error=1      # Red
+status.success=2    # Green

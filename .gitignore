@@ -1,0 +1,51 @@
+*
+
+# Track the .gitignore file itself
+!.gitignore
+
+# Core environment & tools
+!quickshell/
+!quickshell/**
+
+!niri/
+!niri/**
+!*.kdl
+
+!nvim/
+!nvim/**
+
+!kitty/
+!kitty/**
+
+!antigravity/
+!antigravity/**
+
+# Shell, music, and system utilities# Ignore everything by default
+*
+# Whitelist dotfiles/folders you want to track
+!.gitignore
+!quickshell/
+!quickshell/**
+!niri/
+!niri/**
+!fish/
+!fish/**
+fish/fish_variables
+
+!kew/
+!kew/**
+
+!btop/
+!btop/**
+
+!cava/
+!cava/**
+
+!fastfetch/
+!fastfetch/**
+
+# Exclude temporary or local state files inside tracked folders
+**/.antigravitycli/
+**/.antigravity-cli/
+*.log
+*.tmp

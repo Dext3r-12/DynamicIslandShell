@@ -1,0 +1,27 @@
+{
+  "$schema": "https://github.com",
+  "logo": {
+    "source": "arch_small",
+    "padding": {
+      "top": 1,
+      "right": 2
+    }
+  },
+  "display": {
+    "separator": "  "
+  },
+  "modules": [
+    "title",
+    "os",
+    "kernel",
+    "uptime",
+    "packages",
+    "shell",
+    "wm",
+    "cpu",
+    "memory",
+    "break",
+    "colors"
+  ]
+}
+

@@ -1,0 +1,9 @@
+# ВНИМАНИЕ: kew НЕ считывает этот файл!
+# Настоящий конфигурационный файл kew: ~/.config/kew/kewrc
+# Динамическое состояние: ~/.local/state/kew/kewstaterc
+# Темы оформления: ~/.config/kew/themes/ (в частности default.theme)
+#
+# Настройки цветов успешно перенесены в:
+# - ~/.config/kew/themes/default.theme (ANSI-цвета: 5 Magenta, 2 Green, 7/foreground White, 8 Gray)
+# - colorMode=0 (использование ANSI-палитры терминала из default.theme)
+# - theme=default

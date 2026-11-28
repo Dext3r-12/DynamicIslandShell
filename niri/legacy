@@ -1,0 +1,139 @@
+// -- Настройки монитора --
+output "eDP-1" {
+    mode "1920x1080@60"
+    scale 1.5
+    // position x=0 y=0
+}
+
+// -- Переменные окружения --
+environment {
+    XCURSOR_SIZE "24"
+    QT_QPA_PLATFORMTHEME "kde"
+    ELECTRON_OZONE_PLATFORM_HINT "wayland"
+    // ИСПРАВЛЕНО: Удалены GTK_IM_MODULE и QT_IM_MODULE, которые ломали ввод при смене фокуса
+}
+
+// -- Автозагрузка --
+spawn-at-startup "sh" "-c" "qs"
+spawn-at-startup "swww-daemon"
+
+// -- Устройства ввода --
+input {
+    keyboard {
+        xkb {
+            layout "us,ru,ua"
+            options "grp:alt_shift_toggle"
+        }
+        track-layout "global"
+    }
+}
+
+// -- Внешний вид (Look and Feel) --
+layout {
+    gaps 2
+    
+    default-column-width { proportion 0.5; }
+    
+    border {
+        width 2
+        active-color "#ff8cbaee"
+        inactive-color "#463f49aa"
+    }
+}
+
+// -- Правила окон (Window Rules) --
+
+// Прозрачность для Dolphin
+window-rule {
+    match app-id="org.kde.dolphin"
+    opacity 0.89
+}
+
+// Плавающие окна для медиа (imv, mpv)
+window-rule {
+    match app-id="^imv$"
+    match app-id="^mpv$"
+    open-floating true
+}
+
+// Правила для KDE portal
+window-rule {
+    match app-id="org.freedesktop.impl.portal.desktop.kde"
+    open-floating true
+}
+
+// -- Хоткеи (Keybindings) --
+binds {
+    Mod+C { spawn "kitty"; }
+    Mod+W { spawn "zen-browser"; }
+    Mod+E { spawn "dolphin"; }
+    Mod+Q { close-window; }
+    Mod+V { toggle-window-floating; }
+    Mod+F { fullscreen-window; }
+    Mod+Shift+Slash { show-hotkey-overlay; }
+    
+    // Замена hyprshot
+    Mod+S { spawn "sh" "-c" "grim -g \"$(slurp)\" - | wl-copy"; }
+    
+    // Интеграция Quickshell (QS)
+    Mod+Return { spawn "qs" "--toggle" "ControlPanel"; }
+    Mod+B { spawn "qs" "--toggle" "Battery"; }
+    Mod+N { spawn "qs" "--toggle" "stressMenu"; }
+    Mod+Super_L { spawn "qs" "--toggle" "Search"; }
+    Mod+I { spawn "sh" "-c" "pkill qs || qs"; }
+
+    // Фокус
+    Mod+Left  { focus-column-left; }
+    Mod+Right { focus-column-right; }
+    Mod+Up    { focus-window-up; }
+    Mod+Down  { focus-window-down; }
+
+    // Перемещение окон
+    Mod+Shift+Left  { move-column-left; }
+    Mod+Shift+Right { move-column-right; }
+    Mod+Shift+Up    { move-window-up; }
+    Mod+Shift+Down  { move-window-down; }
+    // Воркспейсы (ИСПРАВЛЕНО: добавлен кулдаун, чтобы XKB не залипал при прыжках)
+    Mod+1 cooldown-ms=150 { focus-workspace 1; }
+    Mod+2 cooldown-ms=150 { focus-workspace 2; }
+    Mod+3 cooldown-ms=150 { focus-workspace 3; }
+    Mod+4 cooldown-ms=150 { focus-workspace 4; }
+    Mod+5 cooldown-ms=150 { focus-workspace 5; }
+    Mod+6 cooldown-ms=150 { focus-workspace 6; }
+    Mod+7 cooldown-ms=150 { focus-workspace 7; }
+    Mod+8 cooldown-ms=150 { focus-workspace 8; }
+    Mod+9 cooldown-ms=150 { focus-workspace 9; }
+
+    // Перемещение окна на воркспейс (тут тоже лучше перестраховаться)
+    Mod+Shift+1 cooldown-ms=150 { move-window-to-workspace 1; }
+    Mod+Shift+2 cooldown-ms=150 { move-window-to-workspace 2; }
+    Mod+Shift+3 cooldown-ms=150 { move-window-to-workspace 3; }
+    Mod+Shift+4 cooldown-ms=150 { move-window-to-workspace 4; }
+    Mod+Shift+5 cooldown-ms=150 { move-window-to-workspace 5; }
+    Mod+Shift+6 cooldown-ms=150 { move-window-to-workspace 6; }
+    Mod+Shift+7 cooldown-ms=150 { move-window-to-workspace 7; }
+    Mod+Shift+8 cooldown-ms=150 { move-window-to-workspace 8; }
+    Mod+Shift+9 cooldown-ms=150 { move-window-to-workspace 9; }
+
+
+    // Скрытый воркспейс
+    Mod+Shift+S { move-window-to-workspace 10; }
+
+    // Колесико мыши
+    Mod+WheelScrollDown { focus-workspace-down; }
+    Mod+WheelScrollUp   { focus-workspace-up; }
+
+    // Мультимедиа
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "wpctl" "set-volume" "-l" "1" "@DEFAULT_AUDIO_SINK@" "5%+"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%-"; }
+    XF86AudioMute        allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
+    XF86AudioMicMute     allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
+    XF86MonBrightnessUp  allow-when-locked=true { spawn "brightnessctl" "-e4" "-n2" "set" "5%+"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "-e4" "-n2" "set" "5%-"; }
+
+    XF86AudioNext  allow-when-locked=true { spawn "playerctl" "next"; }
+    XF86AudioPause allow-when-locked=true { spawn "playerctl" "play-pause"; }
+    XF86AudioPlay  allow-when-locked=true { spawn "playerctl" "play-pause"; }
+    XF86AudioPrev  allow-when-locked=true { spawn "playerctl" "previous"; }
+}
+
