@@ -29,10 +29,10 @@ Singleton {
 		stdout: StdioCollector { 
 			id: systemStat
 			onStreamFinished: {
-				var statistics = systemStat.text.trim().split('|')
-				root.cpuName = statistics[0]
-				root.gpuName = statistics[1]
-				root.ramAmount = statistics[2]
+				var stat = JSON.parse(systemStat.text)
+				root.cpuName = stat.cpu
+				root.gpuName = stat.gpu
+				root.ramAmount = stat.ram + " GB"
 			}
 		}
 	}
