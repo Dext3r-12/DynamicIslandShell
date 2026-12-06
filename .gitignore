@@ -3,6 +3,9 @@
 # Track the .gitignore file itself
 !.gitignore
 
+!wallpapers/
+!wallpapers/**
+
 !quickshell/
 !quickshell/**
 

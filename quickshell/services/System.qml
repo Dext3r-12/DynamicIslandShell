@@ -17,7 +17,7 @@ Singleton {
 
 
 	property bool usageToggle: false
-	property bool systemInfoToggle: false
+	property bool systemInfoToggle: true
 
 	property var cpuUsageGraphData: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 	property var gpuUsageGraphData: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]

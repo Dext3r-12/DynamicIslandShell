@@ -69,7 +69,7 @@ PanelWindow {
 					case "hovered":        return 85;  break;
 					case "powerMenu":      return 70;  break;
 					case "stressMenu":     return 420; break;
-					case "controlPanel":   return 170; break;
+					case "controlPanel":   return 200; break;
 					case "wifi":           return 400; break;
 					case "battery":        return 300; break;
 					case "themeSelect":    return 170; break;
@@ -88,7 +88,7 @@ PanelWindow {
 					case "hovered":        return 450; break;
 					case "powerMenu":      return 400; break;
 					case "stressMenu":     return 760; break;
-					case "controlPanel":   return 400; break;
+					case "controlPanel":   return 370; break;
 					case "wifi":           return 400; break;
 					case "battery":        return 360; break;
 					case "themeSelect":    return 430; break;
