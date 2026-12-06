@@ -19,6 +19,9 @@ fish/fish_variables
 !kew/
 !kew/**
 
+!nvim/
+!nvim/**
+
 !btop/
 !btop/**
 
