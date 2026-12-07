@@ -75,9 +75,9 @@ PanelWindow {
 					case "themeSelect":    return 170; break;
 					case "player":         return 170; break;
 					case "record":         return 170; break;
-					case "search": 
-						if (searchRoot.allApps.length === 1) { return 33 }
-						else { return (33 * searchRoot.allApps.length) + 5} 
+					case "search":
+						if (searchRoot.filteredApps.length === 0) { return 33 }
+						else { return (33 * (searchRoot.filteredApps.length + 1)) + 5 }
 
 					default:               return 33;
 				}
