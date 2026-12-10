@@ -21,7 +21,7 @@ PanelWindow {
 	exclusiveZone: 38
 	implicitWidth: 1920
 	implicitHeight: 1080
-	WlrLayershell.keyboardFocus: island.mode === "search" ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
+	WlrLayershell.keyboardFocus: (island.mode === "search" || (island.mode === "wifi" && wifiLoader.item && wifiLoader.item.passwordPromptOpen)) ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
 
 
 	// Island mode change logic
@@ -70,7 +70,8 @@ PanelWindow {
 					case "powerMenu":      return 70;  break;
 					case "stressMenu":     return 420; break;
 					case "controlPanel":   return 200; break;
-					case "wifi":           return 400; break;
+					case "wifi":           return 440; break;
+					case "bluetooth":      return 440; break;
 					case "battery":        return 300; break;
 					case "themeSelect":    return 170; break;
 					case "player":         return 170; break;
@@ -89,7 +90,8 @@ PanelWindow {
 					case "powerMenu":      return 400; break;
 					case "stressMenu":     return 760; break;
 					case "controlPanel":   return 370; break;
-					case "wifi":           return 400; break;
+					case "wifi":           return 380; break;
+					case "bluetooth":      return 380; break;
 					case "battery":        return 360; break;
 					case "themeSelect":    return 430; break;
 					case "player":         return 430; break;
@@ -165,6 +167,27 @@ PanelWindow {
 				height: item ? item.implicitHeight : 0
 				Behavior on opacity { NumberAnimation { duration: 250 }}
 				opacity: island.mode === "controlPanel" ? 1 : 0
+			}
+
+			Loader {
+				anchors.fill: parent
+				active: island.mode === "bluetooth"
+				source: "modules/Bluetooth.qml"
+				width: item ? item.implicitWidth : 0
+				height: item ? item.implicitHeight : 0
+				Behavior on opacity { NumberAnimation { duration: 250 }}
+				opacity: island.mode === "bluetooth" ? 1 : 0
+			}
+
+			Loader {
+				id: wifiLoader
+				anchors.fill: parent
+				active: island.mode === "wifi"
+				source: "modules/Wifi.qml"
+				width: item ? item.implicitWidth : 0
+				height: item ? item.implicitHeight : 0
+				Behavior on opacity { NumberAnimation { duration: 250 }}
+				opacity: island.mode === "wifi" ? 1 : 0
 			}
 
 			Hovered {}
